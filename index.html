@@ -1,0 +1,1344 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escuela - Carreras</title>
+
+  <style>
+    form{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  max-width:500px;
+  margin:auto;
+}
+
+input, textarea{
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:16px;
+}
+/* LOGIN */
+
+.login-container{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#4f46e5,#06b6d4);
+  z-index:9999;
+}
+
+.login-box{
+  width:380px;
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(15px);
+
+  border:1px solid rgba(255,255,255,0.2);
+
+  box-shadow:
+  0 8px 32px rgba(0,0,0,0.25);
+
+  animation: aparecer 0.8s ease;
+}
+
+.login-logo{
+  width:120px;
+  margin-bottom:15px;
+}
+
+.login-box h2{
+  color:white;
+  margin-bottom:5px;
+}
+
+.login-box p{
+  color:white;
+  margin-bottom:20px;
+}
+
+.login-box input{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border:none;
+  border-radius:12px;
+  outline:none;
+  font-size:16px;
+}
+
+.login-box button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(45deg,#003366,#0077cc);
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.login-box button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+#errorLogin{
+  color:#ffb3b3;
+  font-weight:bold;
+  margin-top:15px;
+}
+
+@keyframes aparecer{
+  from{
+    opacity:0;
+    transform:translateY(-30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+textarea{
+  height:120px;
+  resize:none;
+}
+    body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+
+    background: linear-gradient(to right, #a655e9, #5cc3f3);
+}
+    header {
+      background: linear-gradient(135deg, #f1f1f1, );
+      padding: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      width: 220px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .logo:hover {
+      transform: scale(1.08);
+    }
+
+    .contenedor {
+      padding: 40px;
+    }
+
+    h1 {
+      color: #003366;
+      font-size: 45px;
+    }
+
+    p {
+      font-size: 20px;
+      color: #333;
+    }
+
+    .carreras {
+      display: none;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: white;
+      margin: 25px auto;
+      padding: 25px;
+      width: 80%;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      border-left: 10px solid #0055aa;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      background: #f5f9ff;
+    }
+
+    .card h2 {
+      color: #003366;
+    }
+
+    button {
+      padding: 12px 25px;
+      border: none;
+      background: linear-gradient(135deg, #003366, #0077cc);
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #0055aa, #00aaff);
+      transform: scale(1.05);
+    }
+
+    .info {
+      display: none;
+      margin-top: 15px;
+      color: #444;
+      background: #eef5ff;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: left;
+    }
+  </style>
+</head>
+<!-- LOGIN -->
+<div id="login" class="login-container">
+
+  <div class="login-box">
+
+    <img src="logo.png" alt="Logo" class="login-logo">
+
+    <h2>Centro Universitario del Valle de Anáhuac</h2>
+    <p>Acceso Administrativo</p>
+
+    <input type="text" id="usuario" placeholder="👤 Usuario">
+
+    <input type="password" id="password" placeholder="🔒 Contraseña">
+
+    <button onclick="iniciarSesion()">Ingresar</button>
+
+    <p id="errorLogin"></p>
+
+  </div>
+
+</div>
+<body>
+
+  <header>
+    <img src="logo.png"
+         alt="Logo Escuela"
+         class="logo"
+         onclick="mostrarCarreras()">
+  </header>
+
+  <div class="contenedor">
+
+    <h1>Bienvenido al Centro Universitario del Valle de Anáhuac</h1>
+
+    <p>Haz clic en el logo para mayor información.</p>
+
+    <div class="carreras" id="carreras">
+
+      <!-- PREPARATORIA -->
+      <div class="card">
+        <h2>Preparatoria</h2>
+
+        <button onclick="mostrarInfo('info1')">Ver información</button>
+
+        <div class="info" id="info1">
+          <p>🏛️ Incorporación a la SEGEM (Secretaría de Educación del Gobierno del Estado de México)</p>
+          <ul>
+            <li>📚 Bachillerato general</li>
+            <li>⏳ Duración: 3 años</li>
+            <li>Inglés en todos los semestres</li>
+            <li>🎭 Actividades sociales, culturales y deportivas</li>
+          </ul>
+          <p>📚 Inscripción GRATIS y beca del 30% 🎯  en el primer semestre</p>
+        </div>
+      </div>
+
+      <!-- LICENCIATURAS -->
+      <div class="card">
+        <h2>Licenciaturas (sistema escolarizado y sabatino)</h2>
+
+        <button onclick="mostrarInfo('info2')">Ver información</button>
+
+        <div class="info" id="info2">
+          <ul>
+            <li>
+  💼 <strong>Administración</strong>
+
+  <details>
+    <summary>Ver información de la carrera</summary>
+
+    <h3>Perfil del Egresado</h3>
+    <p>
+      El egresado de la Licenciatura en Administración contará con una formación
+      integral para planear, organizar, dirigir y controlar recursos en empresas
+      públicas y privadas, aplicando estrategias para la toma de decisiones y el
+      desarrollo organizacional.
+    </p>
+
+    <h3>Campo Laboral</h3>
+    <ul>
+      <li>🏢 Gerencia y dirección de empresas</li>
+<li>👥 Recursos humanos</li>
+<li>📈 Mercadotecnia y ventas</li>
+<li>💰 Finanzas y contabilidad</li>
+<li>🏭 Producción y operaciones</li>
+<li>📊 Consultoría empresarial</li>
+<li>🏛️ Administración pública</li>
+<li>🎓 Docencia e investigación</li>
+    </ul>
+
+    <h3>Plan de Estudios</h3>
+
+    <h4>Primer Cuatrimestre</h4>
+    <ul>
+      <li>🧾 Contabilidad Básica</li>
+<li📊 Matemáticas para la Investigación</li>
+<li>🏢 Introducción a la Administración</li>
+<li>💻 Informática Administrativa</li>
+<li>⚖️ Derecho Constitucional y Administrativo</li>
+    </ul>
+
+    <h4>Segundo Cuatrimestre</h4>
+    <ul>
+      <li>📊 Contabilidad Intermedia</li>
+<li>📉 Microeconomía</li>
+<li>📈 Macroeconomía</li>
+<li>👥 Administración de Recursos Humanos</li>
+<li>🧠 Psicología del Trabajo</li>
+    </ul>
+
+    <h4>Tercer Cuatrimestre</h4>
+    <ul>
+      <li>📊 Contabilidad Superior</li>
+<li>📐 Métodos Cuantitativos de Gestión</li>
+<li>📊📈 Estadística Descriptiva e Inferencial</li>
+<li>⚖️ Derecho Mercantil</li>
+    </ul>
+
+    <h4>Cuarto Cuatrimestre</h4>
+    <ul>
+      <li>📊 Contabilidad Administrativa</li>
+<li>💰 Presupuestos</li>
+<li>📈 Planeación Estratégica</li>
+<li>⚖️ Derecho Laboral</li>
+    </ul>
+
+    <h4>Quinto Cuatrimestre</h4>
+    <ul>
+      <li>🏭 Contabilidad de Costos</li>
+<li>🌍 Comercio Internacional</li>
+<li>📋 Normas y Procedimientos de Calidad</li>
+<li>📣 Mercadotecnia</li>
+    </ul>
+
+    <h4>Sexto Cuatrimestre</h4>
+    <ul>
+      <li>🏭 Planeación y Control de la Producción</li>
+<li>⭐ Cultura de Calidad</li>
+<li>👥 Comportamiento Organizacional</li>
+<li>📢 Publicidad</li>
+    </ul>
+
+  </details>
+</li>
+   <li>
+  📊 <strong>Contaduría Pública</strong>
+
+  <details>
+    <summary>Ver información de la carrera</summary>
+
+    <h3>Perfil del Egresado</h3>
+    <p>
+      El egresado de Contaduría Pública será capaz de elaborar, analizar e
+      interpretar estados financieros, realizar auditorías, diseñar sistemas
+      contables, cumplir obligaciones fiscales y apoyar la toma de decisiones
+      financieras en organizaciones públicas y privadas.
+    </p>
+
+    <h3>Campo Laboral</h3>
+    <ul>
+      <li>🏢 Despachos contables</li>
+<li>🔍 Auditoría interna y externa</li>
+<li>💰 Consultoría fiscal y financiera</li>
+<li>📊 Dirección de departamentos de contabilidad</li>
+<li>🏦 Instituciones bancarias y financieras</li>
+<li>🏭 Empresas públicas y privadas</li>
+<li>🏛️ Administración pública</li>
+<li>🎓 Docencia e investigación</li>
+    </ul>
+
+    <h3>Plan de Estudios</h3>
+
+    <h4>Primer Cuatrimestre</h4>
+    <ul>
+     <li>📊 Contabilidad I</li>
+<li>🏢 Administración I</li>
+<li>⚖️ Derecho I</li>
+<li>🔬 Metodología de la Investigación</li>
+<li>💻 Informática I</li>
+<li>💰 Matemáticas Financieras</li>
+    </ul>
+
+    <h4>Segundo Cuatrimestre</h4>
+    <ul>
+     <li>📊 Contabilidad II</li>
+<li>🏢 Administración II</li>
+<li>⚖️ Derecho II</li>
+<li>💰 Matemáticas Financieras II</li>
+<li>💻 Informática II</li>
+    </ul>
+
+    <h4>Tercer Cuatrimestre</h4>
+    <ul>
+      <li>📈 Economía I</li>
+<li>📊 Contabilidad III</li>
+<li>📉 Probabilidad y Estadística I</li>
+<li>💰 Administración Financiera I</li>
+<li>🗣️ Comunicación Oral y Escrita</li>
+    </ul>
+
+    <h4>Cuarto Cuatrimestre</h4>
+    <ul>
+     <li>🌍 Macroeconomía</li>
+<li>📊 Investigación de Operaciones</li>
+<li>⚖️ Derecho Fiscal</li>
+<li>💰 Administración Financiera II</li>
+<li>📘 Contabilidad IV</li>
+    </ul>
+
+    <h4>Quinto Cuatrimestre</h4>
+    <ul>
+      <li>📣 Mercadotecnia</li>
+<li>💲 Costos I</li>
+<li>📊 Contabilidad Administrativa</li>
+<li>🏢 Contabilidad de Sociedades</li>
+<li>👥 Recursos Humanos</li>
+    </ul>
+
+    <h4>Sexto Cuatrimestre</h4>
+    <ul>
+     <li>🏛️ Administración del Sector Público</li>
+<li>💲 Costos II</li>
+<li>📊 Contabilidad Administrativa II</li>
+<li>💰 Finanzas</li>
+<li>🧾 Presupuestos</li>
+    </ul>
+
+    <h4>Séptimo Cuatrimestre</h4>
+    <ul>
+      <li>📑 Obligaciones Fiscales I</li>
+<li💻 Sistemas de Información Financiera</li>
+<li>🌍 Contabilidad Internacional</li>
+<li>💰 Finanzas II</li>
+<li>📊 Análisis de Estados Financieros</li>
+    </ul>
+
+    <h4>Octavo Cuatrimestre</h4>
+    <ul>
+      <li>📑 Obligaciones Fiscales II</li>
+<li>🔍 Auditoría I</li>
+<li>📊 Reexpresión de Estados Financieros</li>
+<li>📈 Evaluación de la Inversión</li>
+<li>⚖️ Ética Profesional</li>
+    </ul>
+  </details>
+</li>
+  <li>
+  🧪 <strong>Criminología y Criminalística</strong>
+
+  <details>
+    <summary>Ver información de la carrera</summary>
+
+    <h3>Perfil del Egresado</h3>
+    <p>
+      El egresado será capaz de analizar el comportamiento delictivo,
+      investigar hechos criminales y aplicar técnicas científicas para la
+      prevención, detección y esclarecimiento de delitos.
+    </p>
+
+    <h3>Campo Laboral</h3>
+    <ul>
+      <li>⚖️ Fiscalías y Ministerios Públicos</li>
+<li>🧪 Perito criminalista</li>
+<li>👮 Policía de investigación</li>
+<li>🔬 Laboratorios forenses</li>
+<li>🏛️ Centros penitenciarios</li>
+<li>🛡️ Seguridad pública y privada</li>
+<li>🧠 Consultoría criminológica</li>
+<li>📚 Docencia e investigación</li>
+    </ul>
+
+    <h3>Plan de Estudios</h3>
+
+    <h4>Primer Cuatrimestre</h4>
+    <ul>
+     <li>🔬 Introducción a las Ciencias Forenses</li>
+<li>🧬 Antropología Criminal</li>
+<li>👥 Sociología Jurídica</li>
+<li>🧠 Criminología I</li>
+    </ul>
+
+    <h4>Segundo Cuatrimestre</h4>
+    <ul>
+     <li>⚖️ Garantías Individuales</li>
+<li>🧬 Bases Biológicas de la Conducta</li>
+<li>🔍 Criminalística I</li>
+<li>🧠 Criminología II</li>
+    </ul>
+
+    <h4>Tercer Cuatrimestre</h4>
+    <ul>
+      <li>⚖️ Derecho Penal del Proceso</li>
+<li>🧪 Técnicas de Análisis Químico de Evidencias</li>
+<li>🔍 Criminalística II</li>
+<li>🧠 Criminología III</li>
+    </ul>
+
+    <h4>Cuarto Cuatrimestre</h4>
+    <ul>
+     <li>⚖️ Derecho Penal II</li>
+<li>🧠 Psicología Criminal</li>
+<li>👤 Victimología Humana</li>
+<li>🧠 Criminología IV</li>
+    </ul>
+
+    <h4>Quinto Cuatrimestre</h4>
+    <ul>
+     <li>✍️ Redacción y Expresión Oral</li>
+<li>🧠 Psicología Criminal II</li>
+<li>⚕️ Medicina Legal</li>
+<li>☠️ Toxicología</li>
+    </ul>
+
+    <h4>Sexto Cuatrimestre</h4>
+    <ul>
+     <li>⚖️ Derecho Procesal Penal</li>
+<li>🧬 Patología Forense</li>
+<li>🧪 Análisis de Fluidos Corporales</li>
+<li>🖐️ Dactiloscopía</li>
+<li>🔎 Papiloscopía y Lofoscopía</li>
+    </ul>
+
+    <h4>Séptimo Cuatrimestre</h4>
+    <ul>
+      <li>👮 Técnicas Policiales de Investigación</li>
+<li>🏛️ Criminología Penitenciaria</li>
+<li>🧠 Técnicas de Intervención Criminológica</li>
+<li>🛡️ Prevención del Delito</li>
+    </ul>
+
+    <h4>Octavo Cuatrimestre</h4>
+    <ul>
+     <li>🧪 Instrumentación y Tecnología</li>
+<li>🗣️ Técnicas de Entrevista</li>
+<li>🏢 Criminología Organizacional</li>
+<li>📸 Fotografía Forense</li>
+    </ul>
+
+    <h4>Noveno Cuatrimestre</h4>
+    <ul>
+     <li>🚗 Hechos de Tránsito</li>
+<li>🔫 Balística Forense</li>
+<li>✍️ Grafoscopía y Documentoscopía</li>
+<li>📄 Técnicas de Elaboración de Dictámenes</li>
+<li>⚖️ Ética Profesional</li>
+    </ul>
+
+  </details>
+</li>
+  <li>
+  ⚖️ <strong>Derecho</strong>
+  <details>
+    <summary>Ver información de la carrera</summary>
+
+    <h3>Perfil del Egresado</h3>
+    <p>
+      El egresado de la Licenciatura en Derecho contará con una formación jurídica,
+      ética y humanística, capaz de interpretar y aplicar el marco normativo
+      nacional e internacional.
+    </p>
+
+    <h3>Campo Laboral</h3>
+    <ul>
+      <li>🏛️ Tribunales del Poder Judicial</li>
+<li>⚖️ Ministerios Públicos y Fiscalías</li>
+<li>🏢 Dependencias gubernamentales</li>
+<li>👨‍⚖️ Despachos de abogados</li>
+<li>💼 Empresas e instituciones financieras</li>
+<li>📚 Docencia e investigación jurídica</li>
+<li>🌐 Organismos internacionales</li>
+    </ul>
+
+    <h3>Plan de Estudios</h3>
+
+    <h4>Primer Cuatrimestre</h4>
+    <ul>
+    <li>📘 Introducción al Estudio del Derecho</li>
+<li>⚖️ Derecho Civil I</li>
+<li>🏢 Derecho Mercantil I</li>
+<li>🇲🇽 Derecho Constitucional</li>
+<li>📈 Economía Política</li>
+    </ul>
+
+    <h4>Segundo Cuatrimestre</h4>
+    <ul>
+    <li>⚖️ Derecho Penal I</li>
+<li>📘 Derecho Civil II</li>
+<li>🏢 Derecho Mercantil II</li>
+<li>🧠 Criminología</li>
+<li>📜 Historia del Pensamiento Económico</li>
+    </ul>
+
+    <h4>Tercer Cuatrimestre</h4>
+    <ul>
+      <li>⚖️ Derecho Penal II</li>
+<li>📘 Derecho Civil III</li>
+<li>🏛️ Derecho Administrativo</li>
+<li>⚖️ Teoría General del Proceso</li>
+<li>🏛️ Teoría General del Estado</li>
+    </ul>
+
+    <h4>Cuarto Cuatrimestre</h4>
+    <ul>
+     <li>⚖️ Derecho Procesal Penal</li>
+<li>📘 Derecho Civil IV</li>
+<li>🏛️ Derecho Administrativo II</li>
+<li>⚖️ Teoría General del Proceso II</li>
+<li>🏢 Teoría General de la Administración Pública I</li>
+    </ul>
+  </details>
+</li>
+  <li>
+  🌐 <strong>Idiomas</strong>
+
+  <details>
+    <summary>Ver información de la carrera</summary>
+
+    <h3>Perfil del Egresado</h3>
+    <p>
+      El egresado de la Licenciatura en Idiomas estará capacitado para la
+      enseñanza, traducción e interpretación de lenguas extranjeras,
+      comunicación intercultural y gestión de proyectos lingüísticos en
+      contextos nacionales e internacionales.
+    </p>
+
+    <h3>Campo Laboral</h3>
+    <ul>
+     <li>🌍 Traducción e interpretación</li>
+<li>👩‍🏫 Docencia de idiomas</li>
+<li>✈️ Turismo y relaciones internacionales</li>
+<li>📣 Comunicación y medios</li>
+<li>🏢 Empresas multinacionales</li>
+<li>🏫 Centros de enseñanza de idiomas</li>
+<li>🗣️ Consultoría lingüística</li>
+<li>📚 Desarrollo de material educativo</li>
+    </ul>
+
+    <h3>Plan de Estudios</h3>
+
+    <h4>Primer Cuatrimestre</h4>
+    <ul>
+     <li>🧠 Introducción a la Lingüística</li>
+<li>📜 Historia de la Lingüística</li>
+<li>🇫🇷 Francés I</li>
+<li>💻 Tecnologías de la Información y Comunicación</li>
+    </ul>
+
+    <h4>Segundo Cuatrimestre</h4>
+    <ul>
+      <li>🔤 Semiótica</li>
+<li>🇫🇷 Francés II</li>
+<li>🗣️ Expresión Oral</li>
+<li>🇫🇷 Francés III</li>
+    </ul>
+
+    <h4>Tercer Cuatrimestre</h4>
+    <ul>
+     <li>🔤 Morfosintaxis</li>
+<li>🧠 Lingüística Aplicada</li>
+<li>🌎 Identidad y Cultura</li>
+<li>🇬🇧 Inglés III</li>
+<li>🇫🇷 Francés IV</li>
+    </ul>
+
+    <h4>Cuarto Cuatrimestre</h4>
+    <ul>
+      <li>🗣️ Pragmática</li>
+<li>🎨 Creatividad I</li>
+<li>🇬🇧 Inglés IV</li>
+<li>🇮🇹 Italiano I</li>
+<li>🇫🇷 Francés V</li>
+    </ul>
+
+    <h4>Quinto Cuatrimestre</h4>
+    <ul>
+     <li>✍️ Redacción en Inglés</li>
+<li>🇮🇹 Italiano II</li>
+<li>🇮🇹 Italiano III</li>
+<li>🇬🇧 Inglés V</li>
+<li>🇫🇷 Francés VI</li>
+    </ul>
+
+    <h4>Sexto Cuatrimestre</h4>
+    <ul>
+     <li>✍️ Redacción Económica</li>
+<li>🇮🇹 Italiano IV</li>
+<li>🇮🇹 Italiano V</li>
+<li>🇫🇷 Francés VII</li>
+<li>🖼️ Imagen Corporativa</li>
+    </ul>
+
+    <h4>Séptimo Cuatrimestre</h4>
+    <ul>
+      <li>📚 Metodología de la Investigación</li>
+<li>🇬🇧 Inglés VI</li>
+<li>🇬🇧 Inglés VII</li>
+<li>🇫🇷 Francés VIII</li>
+<li>🇩🇪 Alemán VI</li>
+    </ul>
+
+    <h4>Octavo Cuatrimestre</h4>
+    <ul>
+      <li>🎓 Seminario de Tesis I</li>
+<li>🇬🇧 Inglés VIII</li>
+<li>🇮🇹 Italiano VI</li>
+<li>🇫🇷 Francés IX</li>
+<li>🇩🇪 Alemán VIII</li>
+    </ul>
+
+    <h4>Noveno Cuatrimestre</h4>
+    <ul>
+      <li>🎓 Seminario de Tesis II</li>
+<li>🌍 Traducción</li>
+<li>💡 Cultura Emprendedora</li>
+<li>🇫🇷 Francés X</li>
+<li>🇩🇪 Alemán IV</li>
+    </ul>
+
+  </details>
+</li>
+            <li>
+  💻 <strong>Informática Administrativa</strong>
+
+  <details>
+    <summary>Ver información de la carrera</summary>
+
+    <h3>Perfil del Egresado</h3>
+    <p>
+      El egresado de Informática Administrativa será capaz de administrar,
+      desarrollar e implementar sistemas de información para optimizar los
+      procesos organizacionales, integrando conocimientos de administración,
+      tecnología y gestión empresarial.
+    </p>
+
+    <h3>Campo Laboral</h3>
+    <ul>
+      <li>💻 Administración de sistemas de información</li>
+<li>🧩 Análisis y diseño de sistemas</li>
+<li>🗄️ Desarrollo de bases de datos</li>
+<li>🛠️ Soporte tecnológico</li>
+<li>📊 Gestión de proyectos informáticos</li>
+<li>🧠 Consultoría tecnológica</li>
+<li>🌐 Administración de redes y servidores</li>
+<li>🏢 Empresas públicas y privadas</li>
+    </ul>
+
+    <h3>Plan de Estudios</h3>
+
+    <h4>Primer Cuatrimestre</h4>
+    <ul>
+     <li>📊 Proceso Administrativo</li>
+<li>💻 Introducción a la Programación</li>
+<li>🖥️ Introducción a la Informática</li>
+<li>🧩 Diseño de Algoritmos</li>
+<li➗ Matemáticas Básicas</li>
+    </ul>
+
+    <h4>Segundo Cuatrimestre</h4>
+    <ul>
+      <li>📊 Estadística I</li>
+<li>🖥️ Administración de Centros de Cómputo</li>
+<li>🗄️ Introducción a las Bases de Datos</li>
+<li>🌐 Laboratorio de Programación de Internet I</li>
+<li>💰 Matemáticas Financieras</li>
+    </ul>
+
+    <h4>Tercer Cuatrimestre</h4>
+    <ul>
+      <li>🧰 Taller de Hardware I</li>
+<li>📚 Metodología de la Investigación</li>
+<li>📈 Modelos de Negocios</li>
+<li>🧩 Análisis y Diseño de Sistemas</li>
+<li>🖥️ Sistemas Operativos I</li>
+    </ul>
+
+    <h4>Cuarto Cuatrimestre</h4>
+    <ul>
+     <li>📊 Estadística II</li>
+<li>🖥️ Administración de Centros de Cómputo</li>
+<li>🗄️ Introducción a las Bases de Datos</li>
+<li>🌐 Laboratorio de Programación de Internet I</li>
+<li>💰 Matemáticas Financieras I</li>
+    </ul>
+
+    <h4>Quinto Cuatrimestre</h4>
+    <ul>
+     <li>📊 Evaluación de Proyectos</li>
+<li>🧠 Análisis y Toma de Decisiones</li>
+<li>💻 Laboratorio de Sistemas de Información</li>
+<li>🛒 Seminario de Comercio Electrónico I</li>
+<li>📈 Investigación de Operaciones</li>
+    </ul>
+
+    <h4>Sexto Cuatrimestre</h4>
+    <ul>
+    <li>🌐 Complejidad en la Era de la Información</li>
+<li>🗄️ Desarrollo de Aplicaciones de Bases de Datos</li>
+<li>📈 Economía</li>
+<li>💻 Desarrollo de Programas de Internet II</li>
+<li>🤖 Informática Artificial</li>
+    </ul>
+
+    <h4>Séptimo Cuatrimestre</h4>
+    <ul>
+     <li>📊 Evaluación de Proyectos</li>
+<li>🧠 Análisis y Toma de Decisiones</li>
+<li>💻 Laboratorio de Sistemas de Información</li>
+<li>🛒 Seminario de Comercio Electrónico I</li>
+<li>📈 Investigación de Operaciones</li>
+    </ul>
+
+    <h4>Octavo Cuatrimestre</h4>
+    <ul>
+     <li>🔍 Auditoría en Informática</li>
+<li>⚖️ Ética y Desarrollo Profesional</li>
+<li>🎨 Laboratorio de Multimedia I</li>
+<li>🛒 Seminario de Comercio Electrónico II</li>
+    </ul>
+
+    <h4>Noveno Cuatrimestre</h4>
+    <ul>
+      <li>🔐 Seguridad Informática</li>
+<li>📡 Teleinformática</li>
+<li>📚 Tópicos Selectivos de Informática</li>
+<li>🎨 Laboratorio de Multimedia II</li>
+    </ul>
+
+  </details>
+</li>
+     <li>
+  🧠 <strong>Pedagogía</strong>
+
+  <details>
+    <summary>Ver información de la carrera</summary>
+
+    <h3>Perfil del Egresado</h3>
+    <p>
+      El egresado de la Licenciatura en Pedagogía contará con una formación integral
+      que le permitirá analizar, diseñar, implementar y evaluar procesos educativos
+      en diversos contextos. Tendrá conocimientos sólidos en teoría pedagógica,
+      desarrollo humano, orientación educativa y uso de tecnologías aplicadas a la enseñanza.
+      Además, estará capacitado para atender dificultades de aprendizaje, desarrollar
+      estrategias de enseñanza innovadoras y contribuir a la mejora de los procesos
+      educativos mediante la investigación y la práctica educativa.
+    </p>
+
+    <h3>Campo Laboral</h3>
+    <ul>
+     <li>🏫 Instituciones educativas</li>
+<li>📐 Diseño curricular</li>
+<li>👩‍🏫 Docencia</li>
+<li>🏢 Dirección y gestión educativa</li>
+<li>🧩 Educación especial y orientación</li>
+<li>👥 Capacitación y desarrollo organizacional</li>
+<li>📚 Formación y actualización profesional</li>
+<li>🔬 Investigación educativa</li>
+<li>💻 Tecnología educativa</li>
+<li>🧠 Consultoría pedagógica</li>
+    </ul>
+
+    <h3>Plan de Estudios</h3>
+
+    <h4>Primer Cuatrimestre</h4>
+    <ul>
+    <li>🧬 Bases Biológicas de la Conducta</li>
+<li>📜 Historia de la Educación</li>
+<li>🧠 Filosofía de la Educación</li>
+<li>🔬 Investigación Pedagógica I</li>
+<li>📊 Estadística I</li>
+    </ul>
+
+    <h4>Segundo Cuatrimestre</h4>
+    <ul>
+      <li>🧠 Neurofisiología</li>
+<li>📜 Historia de la Educación en México</li>
+<li>💭 Epistemología y Educación</li>
+<li>🔬 Investigación Pedagógica II</li>
+<li>📊 Estadística II</li>
+    </ul>
+
+    <h4>Tercer Cuatrimestre</h4>
+    <ul>
+      <li>📚 Teoría Pedagógica I</li>
+<li>🧠 Teorías del Aprendizaje</li>
+<li>👶 Desarrollo Humano I</li>
+<li>💭 Pensamiento y Lenguaje</li>
+<li>📖 Didáctica</li>
+    </ul>
+
+    <h4>Cuarto Cuatrimestre</h4>
+    <ul>
+      <li>📚 Teoría Pedagógica II</li>
+<li>🧠 Desarrollo de la Inteligencia</li>
+<li>👶 Desarrollo Humano II</li>
+<li>👥 Sociología de la Educación</li>
+<li>🎓 Medios y Recursos Educativos</li>
+<li>🏢 Administración</li>
+    </ul>
+
+    <h4>Quinto Cuatrimestre</h4>
+    <ul>
+      <li>🧠 Psicología Educativa</li>
+<li>💻 Tecnología Educativa</li>
+<li>🧩 Psicopedagogía de la Motricidad</li>
+<li>📘 Trastornos del Aprendizaje</li>
+<li>👥 Dinámica de Grupos</li>
+<li>🏢 Administración del Factor Humano I</li>
+    </ul>
+
+    <h4>Sexto Cuatrimestre</h4>
+    <ul>
+    <li>📐 Diseño Curricular</li>
+<li>🧠 Psicotécnica Pedagógica</li>
+<li>🧭 Orientación Educativa y Vocacional</li>
+<li>📊 Evaluación y Diagnóstico de los Trastornos del Aprendizaje</li>
+<li>🏢 Administración del Factor Humano II</li>
+    </ul>
+
+    <h4>Séptimo Cuatrimestre</h4>
+    <ul>
+    <li>👨‍👩‍👧‍👦 Psicología de la Familia Mexicana</li>
+<li>📚 Teorías de la Instrucción</li>
+<li>🧭 Práctica de Orientación Educativa y Vocacional</li>
+<li>🌍 Educación y Globalización</li>
+<li>👥 Reclutamiento y Selección del Personal</li>
+    </ul>
+
+    <h4>Octavo Cuatrimestre</h4>
+    <ul>
+     <li>💻 Desarrollo de Software Educativo</li>
+<li>🧠 Desarrollo de Habilidades del Pensamiento</li>
+<li>🇲🇽 Retos Actuales de la Educación en México</li>
+<li>🧩 Educación Especial</li>
+<li>👥 Capacitación y Desarrollo del Factor Humano</li>
+    </ul>
+
+    <h4>Noveno Cuatrimestre</h4>
+    <ul>
+      <li>🌐 Educación a Distancia</li>
+<li>🧩 Práctica de Educación Especial</li>
+<li>⚖️ Ética del Pedagogo</li>
+<li>🧠 Desarrollo del Liderazgo</li>
+<li>🏢 Desarrollo Organizacional</li>
+    </ul>
+
+  </details>
+</li>
+
+        <li>
+  🧑‍⚕️ <strong>Psicología Clínica</strong>
+
+  <details>
+    <summary>Ver información de la carrera</summary>
+
+    <h3>Perfil del Egresado</h3>
+    <p>
+      El egresado de la Licenciatura en Psicología Clínica será un profesional con
+      una sólida formación teórica y práctica en evaluación, diagnóstico,
+      intervención y prevención de trastornos emocionales, conductuales y de la salud mental.
+      Estará capacitado para trabajar en diversos contextos clínicos, educativos,
+      organizacionales y comunitarios, utilizando herramientas psicométricas,
+      técnicas de intervención psicológica y enfoques terapéuticos basados en evidencia.
+    </p>
+
+    <h3>Campo Laboral</h3>
+    <ul>
+      <li>🧠 Evaluación y tratamiento de trastornos psicológicos.</li>
+<li>💬 Orientación y apoyo emocional.</li>
+<li>🤝 Colaboración en equipos multidisciplinarios de salud mental.</li>
+<li>🛡️ Diseño y aplicación de programas de prevención.</li>
+<li>😔 Atención a pacientes con ansiedad, depresión y trastornos de personalidad.</li>
+<li>🛋️ Psicoterapia individual, de pareja, familiar y grupal.</li>
+<li>🏫 Atención psicológica en instituciones educativas.</li>
+<li>📘 Diseño de programas de orientación y apoyo estudiantil.</li>
+<li>🏢 Capacitación y desarrollo organizacional.</li>
+<li>👥 Recursos humanos y selección de personal.</li>
+<li>🏥 Centros de rehabilitación y atención a adicciones.</li>
+<li>🔬 Investigación y docencia en psicología.</li>
+    </ul>
+
+    <h3>Plan de Estudios</h3>
+
+    <h4>Primer Cuatrimestre</h4>
+    <ul>
+      <li>🧬 Bases Biológicas de la Conducta</li>
+<li>🧠 Psicofisiología</li>
+<li>📘 Introducción a la Psicología</li>
+<li>💭 Epistemología de la Psicología</li>
+<li>🔬 Investigación Psicológica I</li>
+    </ul>
+
+    <h4>Segundo Cuatrimestre</h4>
+    <ul>
+
+
+
+
+
+
+
+
+
+
+
+      
+     <li>🧠 Neurofisiología</li>
+<li>📜 Historia de la Psicología en México</li>
+<li>👥 Dinámica de Grupos</li>
+<li>🧪 Psicología Experimental</li>
+<li>📊 Procesos de Estadística de Psicología I</li>
+    </ul>
+
+    <h4>Tercer Cuatrimestre</h4>
+    <ul>
+     <li>🧠 Teoría Neuropsicológica</li>
+<li>🧒 Teoría Psicogenética</li>
+<li>📚 Teorías y Sistemas Contemporáneos de la Psicología</li>
+<li>🗣️ Teoría y Técnica de la Entrevista</li>
+<li>📊 Teoría y Estadística en Psicología</li>
+    </ul>
+
+    <h4>Cuarto Cuatrimestre</h4>
+    <ul>
+      <li>🧠 Introducción a la Neuropatología</li>
+<li>🧍 Teorías de la Personalidad</li>
+<li>💡 Desarrollo de la Inteligencia y la Creatividad</li>
+<li>🩺 Psicología Clínica I</li>
+<li>🔬 Investigación Psicológica II</li>
+    </ul>
+
+    <h4>Quinto Cuatrimestre</h4>
+    <ul>
+     <li>🧠 Psicología Educativa</li>
+<li>📏 Psicometría</li>
+<li>💬 Psicoterapia Breve</li>
+<li>🧩 Psicopatología I</li>
+<li>🛋️ Introducción a la Psicoterapia</li>
+    </ul>
+
+    <h4>Sexto Cuatrimestre</h4>
+    <ul>
+   <li>🏢 Administración</li>
+<li>📏 Evaluación Psicométrica y Diagnóstico</li>
+<li>🇲🇽 Psicología del Mexicano</li>
+<li>👥 Psicología Organizacional</li>
+<li>🛋️ Psicoterapia Grupal</li>
+    </ul>
+
+    <h4>Séptimo Cuatrimestre</h4>
+    <ul>
+     <li>📏 Evaluación Psicométrica y Diagnóstico II</li>
+<li>⚖️ Psicología Jurídica</li>
+<li>👥 Práctica de Psicología Social</li>
+<li>🧩 Psicopatología II</li>
+<li>💬 Psicoterapias Posmodernas</li>
+    </ul>
+
+    <h4>Octavo Cuatrimestre</h4>
+    <ul>
+      <li>🧩 Educación Especial</li>
+<li>🧠 Terapia Cognitivo-Conductual</li>
+<li>👨‍👩‍👧‍👦 Psicología de la Familia Mexicana</li>
+<li>🚨 Intervención en Crisis y Manejo de Personas</li>
+<li>💬 Técnicas de Terapia Breve para la Intervención Individual y Grupal</li>
+    </ul>
+
+    <h4>Noveno Cuatrimestre</h4>
+    <ul>
+     <li>🧩 Práctica de Educación Especial</li>
+<li>🏘️ Psicología Comunitaria</li>
+<li>❤️ Terapia Sexual y de Pareja</li>
+<li>🏢 Capacitación y Desarrollo del Factor Humano</li>
+<li>📝 Práctica Supervisada I</li>
+    </ul>
+
+    <h4>Décimo Cuatrimestre</h4>
+    <ul>
+     <li>⚖️ Ética del Psicólogo</li>
+<li>🌿 Psicología Ambiental</li>
+<li>🧠 Desarrollo de Liderazgo</li>
+<li>🏢 Desarrollo Organizacional y Calidad de Vida</li>
+<li>📝 Práctica Supervisada II</li>
+    </ul>
+
+  </details>
+</li>
+          <li>
+  📣 <strong>Publicidad y Marketing</strong>
+
+  <details>
+    <summary>Ver información de la carrera</summary>
+
+    <h3>Perfil del Egresado</h3>
+    <p>
+      El egresado de la Licenciatura en Publicidad y Marketing será un profesional
+      con una formación integral en estrategias de comunicación, publicidad,
+      mercadotecnia e investigación de mercados. Estará capacitado para analizar,
+      desarrollar y gestionar campañas publicitarias, planes de marketing y
+      estrategias comerciales, utilizando herramientas digitales y tradicionales
+      para posicionar productos, servicios y marcas en mercados nacionales e
+      internacionales.
+    </p>
+
+    <h3>Campo Laboral</h3>
+    <ul>
+      <li>📢 Planeación y ejecución de campañas publicitarias.</li>
+<li>🎨 Diseño y gestión de branding e identidad corporativa.</li>
+<li>💻 Creación de contenido para medios digitales.</li>
+<li>🎬 Producción de anuncios y material publicitario.</li>
+<li>📊 Análisis e investigación de mercados.</li>
+<li>🗣️ Desarrollo de estrategias de comunicación.</li>
+<li>📱 Marketing digital y redes sociales.</li>
+<li>💼 Comercio y ventas.</li>
+<li>💡 Consultoría y emprendimiento.</li>
+<li>🌍 Publicidad global y mercadotecnia internacional.</li>
+<li>🏷️ Posicionamiento de marcas en mercados nacionales e internacionales.</li>
+    </ul>
+
+    <h3>Plan de Estudios</h3>
+
+    <h4>Primer Cuatrimestre</h4>
+    <ul>
+     <li>⚙️ Proceso Administrativo</li>
+<li>🖥️ Tecnologías de la Información y Comunicación</li>
+<li>📚 Habilidades Informativas y de Investigación</li>
+<li>💰 Contabilidad Básica</li>
+<li>📈 Fundamentos de Mercadotecnia</li>
+    </ul>
+
+    <h4>Segundo Cuatrimestre</h4>
+    <ul>
+      <li>📑 Métodos y Técnicas de Investigación</li>
+<li>📣 Introducción a la Publicidad</li>
+<li>🤝 Operación de Ventas</li>
+<li>💼 Operación de Agencias de Publicidad</li>
+<li>🧠 Introducción a la Psicología</li>
+    </ul>
+
+    <h4>Tercer Cuatrimestre</h4>
+    <ul>
+     <li>📊 Probabilidad y Estadística</li>
+<li>🏭 Organización y Funcionamiento de la Empresa</li>
+<li>📈 Investigación de Mercados I</li>
+<li>🛍️ Psicología del Consumidor</li>
+<li>🎨 Diseño Gráfico</li>
+    </ul>
+
+    <h4>Cuarto Cuatrimestre</h4>
+    <ul>
+     <li>👥 Persona, Sociedad y Cultura</li>
+<li>🎯 Mercadotecnia Directa</li>
+<li>🎨 Diseño Digital de Mercados II</li>
+<li>🏛️ Derecho Civil, Constitucional y Administrativo</li>
+    </ul>
+
+    <h4>Quinto Cuatrimestre</h4>
+    <ul>
+      <li>🖌️ Administración del Diseño Publicitario</li>
+<li>📈 Administración de Ventas Profesionales</li>
+<li>📢 Publicidad Digital</li>
+<li>💰 Planeación y Control Financiero</li>
+    </ul>
+
+    <h4>Sexto Cuatrimestre</h4>
+    <ul>
+     <li>📈 Desarrollo Organizacional</li>
+<li>🎭 Psicología Publicitaria</li>
+<li>🚀 Desarrollo del Producto</li>
+<li>📣 Diseño de Campañas</li>
+<li>🏆 Dirección de Empresas de Publicidad y Marketing</li>
+    </ul>
+
+    <h4>Séptimo Cuatrimestre</h4>
+    <ul>
+      <li>🎯 Taller de Campañas Publicitarias</li>
+<li>📊 Análisis de Acciones en Publicidad y Propaganda</li>
+<li>👥 Propagación del Factor Humano</li>
+<li>🎨 Pintura</li>
+    </ul>
+
+    <h4>Octavo Cuatrimestre</h4>
+    <ul>
+      <li>📬 Seminario de Campañas Directas</li>
+<li>⚙️ Seminario de Calidad y Productividad</li>
+<li>🎯 Planeación Estratégica y Ejecución Publicitaria</li>
+<li>📣 Mercadotecnia y Publicidad</li>
+<li>💼 Empresas Publicitarias</li>
+<li>🌐 Mercadotecnia Internacional</li>
+    </ul>
+
+    <h4>Noveno Cuatrimestre</h4>
+    <ul>
+      <li>🚀 Publicidad Global</li>
+<li>🌎 Mercado Internacional de Servicios</li>
+<li>📦 Mercadeo y Comercialización del Producto</li>
+<li>👑 Ética y Liderazgo</li>
+<li>📣 Seminario de Comunicación Integral de Mercados</li>
+    </ul>
+
+  </details>
+</li>
+      </ul>
+         <p>✨ Inscripción GRATIS y 💸 beca del 30% en el primer semestre</p>
+        </div>
+      </div>
+
+      <!-- MAESTRÍAS -->
+      <div class="card">
+        <h2>Maestrías y Doctorado</h2>
+
+        <button onclick="mostrarInfo('info3')">Ver información</button>
+
+        <div class="info" id="info3">
+         📚<h3>Maestrías</h3>
+          <ul>
+            <li>🎓 Maestría en Educación</li>
+            <li>⚖️ Maestría en Derecho Constitucional y Amparo</li>
+            <li>💼 Maestría en Alta Dirección</li>
+          </ul>
+
+          <h3>🏛️ Doctorado</h3>
+          <ul>
+            <li>🧠 Doctorado en Educación</li>
+          </ul>
+
+          <p>💰 50% de inscripción y beca del 30% 🎯 en el primer semestre</p>
+        </div>
+      </div>
+
+      <!-- CONTACTO -->
+      <div class="card">
+        <h2> Contáctanos</h2>
+
+        <button onclick="mostrarInfo('info4')">Contactar</button>
+
+        <div class="info" id="info4">
+          <p>📞 Teléfono: 55 5865 2279 / 55 9131 6682</p>
+          <p>💬 WhatsApp: 55 6915 4623</p>
+          <p>📍  Dirección: Av. Hidalgo No. 8, Col. San Lorenzo Tetlixtac, C.P. 55714, Coacalco de Berriozábal, Edo. de México.</p>
+          <p>📘  Faceboock:@cuvacoacalco</p>
+          <p>🎵 Tik tok:@cuvacoacalco</p>
+          <p>📸 Instagram:@cuvacoacalco</p>
+        <iframe
+    src="https://www.google.com/maps?q=19.6307996,-99.0847304&z=17&output=embed"
+    width="600"
+    height="450"
+    style="border:0;"
+    allowfullscreen=""
+    loading="lazy">
+  </iframe>
+  </iframe>
+<!-- FORMULARIO DE CONTACTO -->
+<div class="card">
+  <h2>📩 Solicita Información</h2>
+
+  <form onsubmit="enviarWhatsApp(event)">
+    <input type="text" id="nombre" placeholder="Tu nombre" required>
+
+    <input type="text" id="carrera" placeholder="Carrera de interés" required>
+
+    <textarea id="mensaje" placeholder="Escribe tu mensaje" required></textarea>
+
+    <button type="submit">💬 Enviar por WhatsApp</button>
+  </form>
+</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+<script>
+  function mostrarCarreras() {
+    document.getElementById("carreras").style.display = "block";
+  }
+
+  function mostrarInfo(id) {
+    const info = document.getElementById(id);
+    info.style.display = (info.style.display === "block") ? "none" : "block";
+  }
+
+  function enviarWhatsApp(event){
+    event.preventDefault();
+
+    let nombre = document.getElementById("nombre").value;
+    let carrera = document.getElementById("carrera").value;
+    let mensaje = document.getElementById("mensaje").value;
+
+    let texto =
+      "Hola, mi nombre es " + nombre +
+      "%0AEstoy interesado en: " + carrera +
+      "%0A%0AMensaje:%0A" + mensaje;
+
+    window.open(
+      "https://wa.me/525569154623?text=" + texto,
+      "_blank"
+    );
+  }
+</script>
+  <script>
+    function mostrarCarreras() {
+      document.getElementById("carreras").style.display = "block";
+    }
+
+    function mostrarInfo(id) {
+      const info = document.getElementById(id);
+      info.style.display = (info.style.display === "block") ? "none" : "block";
+    }
+  </script>
+<script>
+function iniciarSesion(){
+
+    let usuario = document.getElementById("usuario").value;
+    let password = document.getElementById("password").value;
+
+    if(usuario === "AdminCuva" && password === "Anahuac2026"){
+
+        document.getElementById("login").style.display = "none";
+        document.getElementById("contenido").style.display = "block";
+
+    }else{
+
+        document.getElementById("errorLogin").innerHTML =
+        "❌ Usuario o contraseña incorrectos";
+
+        document.getElementById("password").value = "";
+    }
+}
+
+document.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+        iniciarSesion();
+    }
+});
+</script>
+</body>
+</html>
